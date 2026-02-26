@@ -10,7 +10,7 @@ Purpose: provide a predictable way to diagnose issues locally without stack assu
 ## 2) Minimal Reproduction
 - Create the smallest repeatable case.
 - Record inputs, outputs, and environment notes.
-- If command is unknown, write `TODO: <command>` explicitly.
+- If command is unknown, write `TODO(template): <command>` explicitly.
 
 ## 3) Inspect
 - Validate assumptions against:
@@ -29,7 +29,6 @@ Purpose: provide a predictable way to diagnose issues locally without stack assu
 - Archive findings in the active plan.
 
 ## Command Placeholders
-- Start app/service: `TODO`
-- Run tests: `TODO`
-- Run lint/static checks: `TODO`
-
+- Start app/service: `TODO(template): add command`
+- Run tests: `TODO(template): add command`
+- Run lint/static checks: `TODO(template): add command`

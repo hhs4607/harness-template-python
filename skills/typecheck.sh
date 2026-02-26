@@ -11,8 +11,26 @@ if [[ -n "${SKILL_TYPECHECK_CMD:-}" ]]; then
 fi
 
 if [[ -f "pyproject.toml" || -f "requirements-dev.txt" || -f "requirements.txt" ]]; then
-  echo "[typecheck] skipped: Python typecheck not configured yet"
-  echo "[typecheck] TODO: add mypy (or pyright) and wire command"
+  targets=()
+  if [[ -d "tests" ]]; then
+    targets+=("tests")
+  elif [[ -d "src" ]]; then
+    targets+=("src")
+  else
+    targets+=(".")
+  fi
+
+  echo "[typecheck] detected Python project markers"
+  echo "[typecheck] running: python -m mypy ${targets[*]}"
+  set +e
+  python -m mypy "${targets[@]}"
+  status=$?
+  set -e
+  if [[ ${status} -ne 0 ]]; then
+    echo "[typecheck] failed (exit ${status})" >&2
+    exit "${status}"
+  fi
+  echo "[typecheck] success"
   exit 0
 fi
 

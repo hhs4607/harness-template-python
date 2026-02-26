@@ -29,9 +29,17 @@ Use this lightweight rubric to evaluate readiness of major changes.
 - `7-8`: Ship with tracked follow-ups
 - `<=6`: Improve before release
 
-## TODO List
-- Define mandatory minimum score by change type.
-- Define who can approve exceptions.
-- Add CI job to compute/check rubric inputs where possible.
-- Add templates for attaching rubric to plans/PRs.
+## Baseline Quality Gates
+For Python harness changes, the expected local and CI quality gates are:
+- `./skills/format.sh`
+- `./skills/lint.sh`
+- `./skills/typecheck.sh`
+- `./skills/test.sh`
+- `./skills/doc_check.sh`
 
+`./skills/doc_check.sh` now enforces:
+- `TODO` budget in `docs/` via `HARNESS_TODO_BUDGET` (default `999`)
+- Relative markdown link validation for `docs/**/*.md`
+
+## Open Work Tracking
+Open quality-system follow-ups are tracked in [`docs/tech-debt-tracker.md`](/Users/hyeonseok/Projects/harness-lab/docs/tech-debt-tracker.md).

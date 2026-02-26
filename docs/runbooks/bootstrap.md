@@ -30,10 +30,9 @@ pip install -r requirements-dev.txt
 ### Option B: `conda`
 
 ```bash
-conda create -n harness-lab python=3.11 -y
+conda env create -f environment.yml
 conda activate harness-lab
-python -m pip install --upgrade pip
-pip install -r requirements-dev.txt
+./skills/pr_check.sh
 ```
 
 ## Run Full Local Check
@@ -54,4 +53,5 @@ This executes:
 Current Python commands used by the checks:
 - `./skills/format.sh` -> `python -m ruff format .`
 - `./skills/lint.sh` -> `python -m ruff check .`
+- `./skills/typecheck.sh` -> `python -m mypy .`
 - `./skills/test.sh` -> `python -m pytest -q`
